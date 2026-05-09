@@ -19,7 +19,7 @@ const usuarios = [{
 }];
 
 export function recebeLoginSenhaRetornaTexto(login, senha) {
-    let resultado = null;
+    let resultado = false;
 
     usuarios.forEach(function (usuario) {
         if (usuario.login == login && usuario.senha == senha) {

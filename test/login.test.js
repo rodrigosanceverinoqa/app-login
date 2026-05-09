@@ -1,8 +1,8 @@
 import { recebeLoginSenhaRetornaTexto } from '../src/login.js';
 import assert from 'node:assert';
 
-describe('Testando a função de login', function () {
-    it('Validar login com sucesso', function () {
+describe('Testando a função de login', () => {
+    it('Validar login com sucesso quando usuário e senha são verdadeiros.', () => {
 
         const loginInformado = 'marcelo@gmail.com'
         const senhaInformada = '@123'
@@ -12,12 +12,12 @@ describe('Testando a função de login', function () {
         assert.equal(retornaLoginSucesso, 'Logado com sucesso.')
     })
 
-    it('Validar usuário não encontrado.', function () {
+    it('Validar usuário não encontrado quando usuário e senha não forem válidos.', () => {
         const loginInformado = 'marcelos@gmail.com'
         const senhaInformada = '@1234'
 
         assert.throws(
-            function () { recebeLoginSenhaRetornaTexto(loginInformado, senhaInformada) },
+            () => { recebeLoginSenhaRetornaTexto(loginInformado, senhaInformada) },
             { message: 'Usuário não encontrado.' })
     })
 })
